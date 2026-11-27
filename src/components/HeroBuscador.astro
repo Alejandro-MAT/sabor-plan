@@ -1,0 +1,39 @@
+---
+import { Sparkles, Search } from "lucide-astro";
+---
+
+<section class="relative overflow-hidden border border-borde rounded-3xl bg-[#255C35] text-white px-5 py-6" aria-label="Buscador principal de recetas">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-15 -right-10 w-44 h-44 rounded-full bg-white/10 "></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-25 right-6 w-36 h-36 rounded-full bg-white/10 "></div>
+    <div class="inline-flex items-center gap-2 bg-white/20 px-2 py-1 rounded-full text-sm">
+        <Sparkles class="w-3 h-3 text-white" />
+        <span class="uppercase">Tu semana, más simple</span>
+    </div>
+    <h1 class="font-serif text-3xl font-bold text-white leading-tight my-3">
+        ¿Qué vamos a cocinar
+        <span class="italic font-normal text-white/90 block"> esta semana?</span>
+    </h1>
+    <p class="text-white/60 text-sm mb-5">
+        Planifica tus comidas, descubre nuevas recetas y disfruta más de cada bocado.
+    </p>
+
+    <form role="search" class="relative bg-borde rounded-full flex items-center">
+        <label for="buscador-recetas">
+            <Search class="cursor-text text-texto-suave mx-2" />
+        </label>
+        <input
+        id="buscador-recetas"
+        type="search"
+        placeholder="Busca una receta..."
+        aria-label="Busca una receta"
+        class="w-full min-w-0 flex-1 bg-transparent text-texto placeholder:text-texto-suave text-sm outline-none"
+        />
+        <button
+        type="submit"
+        class="bg-acento hover:bg-acento-hover text-white text-sm font-semibold px-5 py-2.5 rounded-2xl transition-colors shrink-0 cursor-pointer"
+  >
+    Buscar
+  </button>
+
+    </form>
+</section>

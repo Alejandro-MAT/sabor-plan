@@ -1,0 +1,33 @@
+---
+import { UtensilsCrossed, CalendarDays, ShoppingBag } from "lucide-astro";
+
+const rutaActual = Astro.url.pathname;
+
+const enlaces = [
+  { href: "/", texto: "Recetas", icono: UtensilsCrossed },
+  { href: "/menu", texto: "Mi menú", icono: CalendarDays },
+  { href: "/compras", texto: "Compras", icono: ShoppingBag },
+];
+---
+<nav
+  aria-label="Navegación principal"
+  class="flex items-center justify-between fixed bottom-5 bg-tarjeta/95  border border-borde px-2.5 py-2 rounded-3xl shadow-lg inset-x-3 mx-auto max-w-md z-40"
+>
+  {enlaces.map(({ href, texto, icono: Icono }) => {
+    const activo = rutaActual === href;
+    return (
+      <a
+        href={href}
+        aria-current={activo ? "page" : undefined}
+        class={`flex flex-col items-center gap-2 px-5 py-2.5 rounded-3xl text-lg text-center ${
+          activo
+            ? "bg-primario text-white shadow-xs"
+            : "text-texto-suave hover:text-texto hover:bg-primario/10"
+        }`}
+      >
+        <Icono class="w-5 h-5 shrink-0" />
+        <span>{texto}</span>
+      </a>
+    );
+  })}
+</nav>

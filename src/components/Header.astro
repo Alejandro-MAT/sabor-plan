@@ -1,0 +1,29 @@
+---
+import { Utensils, Moon, Sun, User } from "lucide-astro";
+---
+<header class="flex items-center justify-between m-3">
+    <a  href="/" class="flex gap-3 items-center text-primario font-bold text-lg hover:cursor-pointer">
+        <div class="p-1 bg-primario rounded-2xl">
+            <Utensils class="w-6 h-8  text-white "/>
+        </div>
+        <span class="text-3xl">SaborPlan</span>
+    </a>
+    <div class="flex gap-3">
+        <button id="btn-tema" class="border rounded-xl p-1 border-borde hover:cursor-pointer">
+            <Moon  class="w-6 h-6 text-primari block dark:hidden" />
+            <Sun class="w-6 h-6 text-primario hidden dark:block" />
+        </button>
+        <button class="border border-primario rounded-xl p-1 bg-primario text-white hover:cursor-pointer">
+            <User class="w-6 h-6" />
+        </button>
+    </div>
+</header>
+
+<script>
+  const btnTema = document.getElementById("btn-tema");
+
+  btnTema?.addEventListener("click", () => {
+    const esOscuro = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("tema", esOscuro ? "dark" : "light");
+  });
+</script>

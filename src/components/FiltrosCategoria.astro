@@ -1,0 +1,17 @@
+---
+import { CATEGORIAS_FILTRO } from "../data/recetas";
+---
+<!-- [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -->
+
+<section aria-label="Filtrar recetas por categoría" class="my-5 pb-2 flex overflow-x-auto gap-3 text-texto-suave
+    [&::-webkit-scrollbar]:hidden scrollbar-width:none">
+    {
+CATEGORIAS_FILTRO.map((categoria,index) => (
+        <button type="button" class=`px-4 py-2 rounded-3xl cursor-pointer border-borde border  ${index === 0 ? "bg-primario text-white" : "bg-blanco borde-borde hover:border-primario"}`>
+            {categoria}
+        </button>
+    ))
+    }
+
+</section>
+

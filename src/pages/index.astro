@@ -1,16 +1,35 @@
 ---
+import FiltrosCategoria from "../components/FiltrosCategoria.astro";
+import HeroBuscador from "../components/HeroBuscador.astro";
+import TarjetaReceta from "../components/TarjetaReceta.astro";
+import Layout from "../layouts/Layout.astro";
+import { recetasIniciales } from "../data/recetas";
+import { Plus } from "lucide-astro";
+import BarraNavegacion from "../components/BarraNavegacion.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <HeroBuscador />
+  <FiltrosCategoria />
+  <section aria-labelledby="titulo-catalogo" class="mt-6">
+    <div>
+      <span class="font-sans">DESCUBRE E INSPÍRATE</span>
+      <div class="flex items-center justify-between mt-3">
+        <h2 class="font-serif text-2xl font-bold w-[40%]" id="titulo-catalogo ">
+          Tus recetas favoritas
+        </h2>
+        <button class="flex items-center gap-2 py-2 px-4 rounded-2xl border-borde border bg-acento text-white borde-borde hover:bg-acento-hover text-center">
+          <Plus class="w-5 h-5 stroke-3"/>
+          Crear
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+      {recetasIniciales.map((receta) => (
+        <TarjetaReceta receta={receta} />
+      ))}
+    </div>
+  </section>
+  <BarraNavegacion />
+</Layout>

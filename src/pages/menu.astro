@@ -1,0 +1,67 @@
+---
+import TarjetaDia from "../components/TarjetaDia.astro";
+import Layout from "../layouts/Layout.astro";
+import { CalendarDays, Flame, ArrowRight } from "lucide-astro";
+
+function aFechaISO(fecha: Date): string {
+  const anio = fecha.getFullYear();
+  const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+  const dia = String(fecha.getDate()).padStart(2, "0");
+  return `${anio}-${mes}-${dia}`;
+}
+
+function formatearDia(fechaISO: string): string {
+  const fecha = new Date(`${fechaISO}T00:00:00`);
+  const diaCorto = fecha
+    .toLocaleDateString("es-ES", { weekday: "short" })
+    .replace(".", "");
+  const diaCapitalizado = diaCorto.charAt(0).toUpperCase() + diaCorto.slice(1);
+  return `${diaCapitalizado} ${fecha.getDate()}`;
+}
+
+const hoy = new Date();
+const finSemana = new Date(hoy);
+finSemana.setDate(hoy.getDate() + 6);
+
+const fechaInicial = aFechaISO(hoy);
+const fechaFinal = aFechaISO(finSemana);
+const rangoInicial = `${formatearDia(fechaInicial)} — ${formatearDia(fechaFinal)}`;
+
+const diasPrueba = [
+  { diaCorto: "MIÉ", numeroDia: 12, desayuno: "Pancakes de avena", almuerzo: "Ceviche clásico", cena: null },
+  { diaCorto: "JUE", numeroDia: 13, desayuno: null, almuerzo: "Ají de gallina", cena: null },
+];
+---
+<Layout>
+
+    <section class="flex items-center justify-between bg-tarjeta border border-borde rounded-3xl p-5">
+        <div class="flex flex-col items-start justify-center ">
+            <span class="text-texto-suave text-sm font-bold">PLAN SEMANAL</span>
+            <span class="font-serif text-2xl font-bold text-texto">{rangoInicial}</span>
+        </div>
+        <button>
+            <CalendarDays/>
+        </button>
+    </section>
+
+    <section class="flex gap-3 sm:gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-width:none [&::-webkit-scrollbar]:hidden pb-2">
+        {diasPrueba.map((dia)=>(
+            <TarjetaDia {...dia}/>
+        ))}
+    </section>
+
+    <section class="flex justify-center items-center gap-3">
+        <Flame class="text-[#FF7847]"/>
+        <div>
+            <span class="text-texto-suave">Tu racha: </span>
+            <span class="font-semibold">4 dias cocinando en casa</span>
+        </div>
+        <ArrowRight/>
+    </section>
+    
+</Layout>
+
+<script>
+    
+
+</script>

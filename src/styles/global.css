@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-fondo: #FAF9F6;
+  --color-tarjeta: #FFFFFF;
+  --color-primario: #255C35;
+  --color-primario-hover: #24553F;
+  --color-acento: #F26430;
+  --color-acento-hover: #D95322;
+  --color-texto: #1B2420;
+  --color-texto-suave: #5C6B64;
+  --color-borde: #E5E7EB;
+}
+
+.dark {
+  --color-fondo: #1E1E1E;
+  --color-tarjeta: #1A2420;
+  --color-primario: #255C35;
+  --color-primario-hover: #52B788;
+  --color-acento: #F26430;
+  --color-acento-hover: #FF7B47;
+  --color-texto: #F3F6F4;
+  --color-texto-suave: #9CAFA6;
+  --color-borde: #2A3832;
+}
+
+@theme {
+--color-fondo: var(--fondo);
+  --color-tarjeta: var(--tarjeta);
+  --color-primario: var(--primario);
+  --color-primario-hover: var(--primario-hover);
+  --color-acento: var(--acento);
+  --color-acento-hover: var(--acento-hover);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borde: var(--borde);
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}

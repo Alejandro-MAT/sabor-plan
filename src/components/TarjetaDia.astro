@@ -1,0 +1,102 @@
+---
+import { Check, Plus } from "lucide-astro";
+
+interface Props {
+    diaCorto: string;
+    numeroDia:number;
+    desayuno?:string|null;
+    almuerzo?:string|null;
+    cena?:string|null;
+
+}
+
+const {diaCorto,numeroDia,desayuno,almuerzo,cena} = Astro.props;
+
+---
+<article class="shrink-0 w-50 px-4 pb-4 border border-borde rounded-3xl my-10">
+  <h3 class="flex justify-between items-center h-18 text-primario">
+    <span class="font-medium">
+        {diaCorto} 
+    </span>
+    <span class="text-3xl font-bold font-serif">
+        {numeroDia}
+    </span>
+  </h3>
+  <div class="border-b border-borde"></div>
+
+  
+  
+  <section class="">
+
+    <div class="w-full py-3 h-30 flex flex-col gap-2">
+          <span class="">Desayuno</span>
+
+          {desayuno ? (
+            <div class=" flex items-center justify-between bg-primario/10  px-3 py-2 rounded-2xl gap-2">
+                <p class="text-sm  font-bold text-primario">{desayuno}</p>
+        
+                <button type="button" class="text-primario shrink-0">
+                    <Check class="w-4 h-4 text-white bg-primario" />
+                </button>
+
+            </div>
+        ) : (
+        <button
+            type="button"
+            class="w-full flex items-center gap-1.5 text-xs font-medium text-texto-suave hover:text-primario border border-dashed border-borde hover:border-primario px-3 py-2 rounded-xl transition-colors cursor-pointer"
+        >
+            <Plus class="w-3.5 h-3.5" />
+            <span>Añadir</span>
+        </button>
+    )}
+    </div>
+
+    <div class="border-b border-borde"></div>
+
+    <div class="py-3 h-30 flex flex-col gap-2">
+        <span>Almuerzo</span>
+            {almuerzo ? (
+        <div class="flex items-center justify-between bg-primario/10 border border-primario/20 px-3 py-2 rounded-xl gap-2">
+        <p class="text-sm font-bold text-primario">{almuerzo}</p>
+        
+        <button type="button" class="text-white shrink-0 bg-primario ">
+        <Check class="w-4 h-4" />
+        </button>
+
+        </div>
+        ) : (
+        <button
+            type="button"
+            class="w-full flex items-center gap-1.5 text-xs font-medium text-texto-suave hover:text-primario border border-dashed border-borde hover:border-primario px-3 py-2 rounded-xl transition-colors cursor-pointer"
+        >
+            <Plus class="w-3.5 h-3.5" />
+            <span>Añadir</span>
+        </button>
+    )}
+    </div>
+
+    <div class="border-b border-borde"></div>
+
+    <div class="py-3 h-30 flex flex-col gap-2">
+        <span>Cena</span>
+            {cena ? (
+        <div class="flex items-center justify-between gap-2 bg-primario/10 border border-primario/20 px-3 py-2 rounded-xl">
+        <p class="text-sm font-bold text-texto">{cena}</p>
+        
+        <button type="button" class="text-white shrink-0 bg-primario">
+        <Check class="w-4 h-4" />
+        </button>
+
+        </div>
+        ) : (
+        <button
+            type="button"
+            class="w-full flex items-center gap-1.5 text-xs font-medium text-texto-suave hover:text-primario border border-dashed border-borde hover:border-primario px-3 py-2 rounded-xl transition-colors cursor-pointer"
+        >
+            <Plus class="w-3.5 h-3.5" />
+            <span>Añadir</span>
+        </button>
+    )}
+    </div>
+  </section>
+</article>

@@ -1,0 +1,48 @@
+---
+import { Clock, Users, Heart, Plus } from "lucide-astro";
+import type { Receta } from "../types/receta";
+
+interface Props {
+  receta: Receta;
+}
+
+const { receta } = Astro.props;
+---
+<article class=" rounded-3xl border-borde border bg-blanco hover:shadow-lg transition-shadow duration-300">
+<div class="relative">
+    <div class="absolute top-5 pt-2 px-6 left-0 w-full flex justify-between items-center">
+        <span class="bg-white text-primario py-1 px-3 rounded-full text-sm font-medium">
+            {receta.categoria}
+        </span>
+        <button class="bg-white rounded-full p-2 text-primario">
+            <Heart class="w-5 h-5 stroke-3" />
+        </button>
+    </div>
+    <img src={receta.imagen} alt={receta.titulo} class="max-h-64 w-full object-cover rounded-3xl"/>
+</div>
+
+<div class="text-texto-suave font-sans p-4 flex flex-col gap-4">
+    <span>
+        {receta.categoria}
+    </span>
+    <h3 class="text-xl text-texto black font-bold font-serif">
+        {receta.titulo}
+    </h3>
+    <div class="flex gap-2">
+        <span class="flex items-center gap-2">
+            <Clock class="w-4 h-4 stroke-2" />
+            {receta.tiempo} min
+        </span>
+        <span class="flex items-center gap-2">
+            <Users class="w-4 h-4 stroke-2" />
+            {receta.porciones} porciones
+        </span>
+    </div>
+    <button type="button" class="flex items-center justify-center p-4 gap-3 bg-acento/40 text-acento rounded-4xl font-semibold ">
+        <Plus class="w-4 h-4 stroke-4" />
+        <span>Agregar al menú</span>
+        </button>
+    </div>
+
+  
+</article>
